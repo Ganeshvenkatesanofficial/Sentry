@@ -13,7 +13,6 @@ export default function CallMePage() {
   const [step, setStep] = useState<Step>("enter");
   const [phone, setPhone] = useState("");
   const [code, setCode] = useState("");
-  const [token, setToken] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   async function startVerify() {
@@ -34,7 +33,6 @@ export default function CallMePage() {
     });
     if (!res.ok) { setError("invalid code"); return; }
     const { verifiedToken } = await res.json();
-    setToken(verifiedToken);
     await triggerCall(verifiedToken);
   }
 
