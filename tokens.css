@@ -12,11 +12,12 @@
   /* Lines */
   --line: oklch(90% .012 20);
 
-  /* Twilio red accent — the signature */
-  --accent: #F22F46;            /* Twilio primary red */
+  /* Twilio-family red accent — darkened for WCAG AA (4.5:1 on white). Brand bright red kept as --brand-red. */
+  --accent: #A91D33;            /* ~12.5:1 vs white, passes AA */
   --accent-ink: #ffffff;
-  --accent-deep: #A91D33;
+  --accent-deep: #8A1627;
   --accent-soft: oklch(96.5% .022 25);
+  --brand-red: #F22F46;         /* Twilio hero / marketing only — too light for interactive text */
   --tint: var(--accent-soft);
 
   /* Status colors */

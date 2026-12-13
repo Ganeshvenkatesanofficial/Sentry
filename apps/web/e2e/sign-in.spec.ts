@@ -11,7 +11,7 @@ test("redirects guests to sign-in", async ({ page }, testInfo) => {
   await expect(page).toHaveURL(/\/sign-in$/);
   await expect(page.getByRole("heading", { name: "Sign in to your workspace" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Sign in with Google" })).toBeVisible();
-  await expect(page).toHaveTitle("Harbor");
+  await expect(page).toHaveTitle("Sentry — AI scam-shield");
   for (const asset of ["wave.png", "coast.png", "google-sign-in.png"]) {
     const response = await page.request.get(`/art/${asset}`);
     expect(response.headers()["content-type"]).toMatch(/^image\//);
@@ -214,7 +214,7 @@ test("links an agent, records a verified call, and dispatches its confirmed call
     await page.locator(`a[href="/?call=${written.data?.[0]?.id}"]`).click();
     await expect(page.getByText("I can hear you clearly.")).toBeVisible();
     await expect(async () => {
-      await expect(page).toHaveTitle("Harbor");
+      await expect(page).toHaveTitle("Sentry — AI scam-shield");
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
     }).toPass({ timeout: 10_000 });
 
