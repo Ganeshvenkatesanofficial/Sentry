@@ -1,0 +1,36 @@
+/* Sentry — Twilio-red theme. Scammer-fighting energy. Clean, high contrast. */
+:root {
+  /* Base canvas */
+  --paper: oklch(99.2% .003 20);
+  --panel: #ffffff;
+  --rail: oklch(98.5% .006 20);
+
+  /* Text */
+  --text: oklch(20% .02 25);
+  --muted: oklch(46% .022 24);
+
+  /* Lines */
+  --line: oklch(90% .012 20);
+
+  /* Twilio red accent — the signature */
+  --accent: #F22F46;            /* Twilio primary red */
+  --accent-ink: #ffffff;
+  --accent-deep: #A91D33;
+  --accent-soft: oklch(96.5% .022 25);
+  --tint: var(--accent-soft);
+
+  /* Status colors */
+  --success: oklch(55% .15 160);
+  --amber: oklch(94% .07 82);
+  --amber-ink: oklch(37% .07 60);
+  --danger: oklch(53% .22 25);  /* Scam-alert red, slightly darker than brand */
+  --danger-ink: #ffffff;
+
+  /* Typography + shape */
+  --radius: .65rem;
+  --mono: var(--font-geist-mono), monospace;
+
+  /* Back-compat aliases used by legacy modules (safe to keep) */
+  --pine: var(--text);
+  --sage: var(--tint);
+}

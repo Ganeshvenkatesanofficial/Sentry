@@ -1,0 +1,14 @@
+[Unit]
+Description=Harbor %i scheduler
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/harbor/scheduler-%i.env
+ExecStart=/bin/sh -ec 'echo "Authorization: Bearer $$HARBOR_CRON_SECRET" | /usr/bin/curl --header @- --request POST --fail --silent --show-error --max-time 20 --output /dev/null "$$CANOPY_PUBLIC_URL/api/cron/%i"'
+DynamicUser=yes
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict

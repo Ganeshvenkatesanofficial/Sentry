@@ -1,0 +1,96 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
+    "dev": {
+      "cache": false,
+      "persistent": true,
+      "passThroughEnv": [
+        "NEXT_PUBLIC_SUPABASE_*",
+        "SUPABASE_SECRET_KEY",
+        "SARVAM_API_KEY",
+        "SARVAM_ORG_ID",
+        "SARVAM_WORKSPACE_ID",
+        "CANOPY_TOOL_SECRET",
+        "CANOPY_CALLBACK_CRON_SECRET",
+        "CANOPY_DOCUMENT_UPLOAD_SECRET",
+        "CANOPY_DOCUMENT_CRON_SECRET",
+        "CANOPY_TEST_DOCUMENT_ORIGIN",
+        "SARVAM_MODEL_API_KEY",
+        "SARVAM_WEBHOOK_SECRET",
+        "CANOPY_PUBLIC_URL",
+        "CANOPY_BRIDGE_*",
+        "LIVEKIT_URL",
+        "LIVEKIT_API_KEY",
+        "LIVEKIT_API_SECRET",
+        "CANOPY_TEST_SARVAM_ORIGIN",
+        "CANOPY_MCP_TOKEN_KEY"
+      ]
+    },
+    "build": {
+      "dependsOn": [
+        "^build"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        ".env*"
+      ],
+      "outputs": [
+        ".next/**",
+        "!.next/cache/**"
+      ],
+      "env": [
+        "NEXT_PUBLIC_SUPABASE_*"
+      ]
+    },
+    "lint": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/eslint.config.mjs"
+      ]
+    },
+    "typecheck": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/tsconfig.base.json"
+      ],
+      "dependsOn": [
+        "^typecheck"
+      ]
+    },
+    "test": {
+      "cache": false
+    },
+    "test:e2e": {
+      "cache": false,
+      "passThroughEnv": [
+        "CANOPY_E2E_WEB_PORT",
+        "CANOPY_E2E_BRIDGE",
+        "NEXT_PUBLIC_SUPABASE_*",
+        "SUPABASE_SERVICE_ROLE_KEY",
+        "BINDU_DEV_EMAIL",
+        "BINDU_DEV_PASS",
+        "SUPABASE_SECRET_KEY",
+        "SARVAM_API_KEY",
+        "SARVAM_ORG_ID",
+        "SARVAM_WORKSPACE_ID",
+        "CANOPY_TOOL_SECRET",
+        "CANOPY_CALLBACK_CRON_SECRET",
+        "CANOPY_DOCUMENT_UPLOAD_SECRET",
+        "CANOPY_DOCUMENT_CRON_SECRET",
+        "CANOPY_TEST_DOCUMENT_ORIGIN",
+        "SARVAM_MODEL_API_KEY",
+        "SARVAM_WEBHOOK_SECRET",
+        "CANOPY_PUBLIC_URL",
+        "CANOPY_TEST_SARVAM_ORIGIN",
+        "CANOPY_MCP_TOKEN_KEY"
+      ]
+    },
+    "evals": {
+      "cache": false,
+      "passThroughEnv": [
+        "SARVAM_MODEL_API_KEY",
+        "CANOPY_EVAL_MODEL"
+      ]
+    }
+  }
+}

@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 720" font-family="system-ui, -apple-system, sans-serif" font-size="13">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5a6475"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#F22F46"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="20" y="32" font-size="22" font-weight="700" fill="#1a1f2e">Sentry — data flow</text>
+  <text x="20" y="52" font-size="13" fill="#5a6475">Twilio Media Streams + Deepgram + Groq Llama 3.3 70B · Trial-compatible path (Plan B)</text>
+
+  <!-- Legend -->
+  <g transform="translate(820, 25)">
+    <rect x="0" y="0" width="12" height="12" fill="#F22F46"/><text x="18" y="10" fill="#1a1f2e">Twilio</text>
+    <rect x="70" y="0" width="12" height="12" fill="#13EF93"/><text x="88" y="10" fill="#1a1f2e">Deepgram</text>
+    <rect x="160" y="0" width="12" height="12" fill="#F55036"/><text x="178" y="10" fill="#1a1f2e">Groq</text>
+    <rect x="220" y="0" width="12" height="12" fill="#3ECF8E"/><text x="238" y="10" fill="#1a1f2e">Supabase</text>
+    <rect x="310" y="0" width="12" height="12" fill="#5a6475"/><text x="328" y="10" fill="#1a1f2e">Sentry app</text>
+  </g>
+
+  <!-- COLUMN 1: Phones -->
+  <g transform="translate(40, 100)">
+    <rect x="0" y="0" width="150" height="60" rx="10" fill="#fff" stroke="#1a1f2e" stroke-width="1.5"/>
+    <text x="75" y="26" text-anchor="middle" font-weight="600" fill="#1a1f2e">Scammer phone</text>
+    <text x="75" y="44" text-anchor="middle" fill="#5a6475">PSTN caller</text>
+
+    <rect x="0" y="240" width="150" height="60" rx="10" fill="#fff" stroke="#1a1f2e" stroke-width="1.5"/>
+    <text x="75" y="266" text-anchor="middle" font-weight="600" fill="#1a1f2e">User / Judge</text>
+    <text x="75" y="284" text-anchor="middle" fill="#5a6475">forwards or dials</text>
+
+    <rect x="0" y="500" width="150" height="60" rx="10" fill="#fff" stroke="#1a1f2e" stroke-width="1.5"/>
+    <text x="75" y="526" text-anchor="middle" font-weight="600" fill="#1a1f2e">Family / Volunteer</text>
+    <text x="75" y="544" text-anchor="middle" fill="#5a6475">alert + warm transfer</text>
+  </g>
+
+  <!-- COLUMN 2: Twilio -->
+  <g transform="translate(230, 90)">
+    <rect x="0" y="0" width="190" height="540" rx="12" fill="#fff5f6" stroke="#F22F46" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <text x="95" y="24" text-anchor="middle" font-weight="700" fill="#F22F46">Twilio</text>
+
+    <rect x="15" y="40" width="160" height="56" rx="8" fill="#F22F46" stroke="#A91D33"/>
+    <text x="95" y="62" text-anchor="middle" font-weight="600" fill="#fff">Sentry number</text>
+    <text x="95" y="80" text-anchor="middle" fill="#fff" font-size="11">Programmable Voice</text>
+
+    <rect x="15" y="115" width="160" height="56" rx="8" fill="#F22F46" stroke="#A91D33"/>
+    <text x="95" y="137" text-anchor="middle" font-weight="600" fill="#fff">Media Streams</text>
+    <text x="95" y="155" text-anchor="middle" fill="#fff" font-size="11">μ-law 8kHz · WebSocket</text>
+
+    <rect x="15" y="200" width="160" height="56" rx="8" fill="#F22F46" stroke="#A91D33"/>
+    <text x="95" y="222" text-anchor="middle" font-weight="600" fill="#fff">Verify API</text>
+    <text x="95" y="240" text-anchor="middle" fill="#fff" font-size="11">judge SMS code</text>
+
+    <rect x="15" y="285" width="160" height="56" rx="8" fill="#F22F46" stroke="#A91D33"/>
+    <text x="95" y="307" text-anchor="middle" font-weight="600" fill="#fff">Programmable SMS</text>
+    <text x="95" y="325" text-anchor="middle" fill="#fff" font-size="11">user + family alerts</text>
+
+    <rect x="15" y="370" width="160" height="56" rx="8" fill="#F22F46" stroke="#A91D33"/>
+    <text x="95" y="392" text-anchor="middle" font-weight="600" fill="#fff">TwiML &lt;Dial&gt;</text>
+    <text x="95" y="410" text-anchor="middle" fill="#fff" font-size="11">warm transfer</text>
+
+    <rect x="15" y="455" width="160" height="56" rx="8" fill="#F22F46" stroke="#A91D33"/>
+    <text x="95" y="477" text-anchor="middle" font-weight="600" fill="#fff">Outbound calls</text>
+    <text x="95" y="495" text-anchor="middle" fill="#fff" font-size="11">family callback</text>
+  </g>
+
+  <!-- COLUMN 3: Fly.io WS worker + Deepgram -->
+  <g transform="translate(460, 90)">
+    <rect x="0" y="0" width="220" height="540" rx="12" fill="#f0fdf4" stroke="#13EF93" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <text x="110" y="24" text-anchor="middle" font-weight="700" fill="#0F9E60">Fly.io worker + Deepgram</text>
+
+    <rect x="20" y="40" width="180" height="76" rx="8" fill="#fff" stroke="#5a6475" stroke-width="1.5"/>
+    <text x="110" y="62" text-anchor="middle" font-weight="600" fill="#1a1f2e">Media Streams WS handler</text>
+    <text x="110" y="80" text-anchor="middle" fill="#5a6475" font-size="11">Node + ws on Fly.io</text>
+    <text x="110" y="97" text-anchor="middle" fill="#5a6475" font-size="11">barge-in, mark/clear protocol</text>
+
+    <rect x="20" y="145" width="180" height="60" rx="8" fill="#13EF93" stroke="#0F9E60"/>
+    <text x="110" y="169" text-anchor="middle" font-weight="600" fill="#000">Deepgram Nova-3 STT</text>
+    <text x="110" y="187" text-anchor="middle" fill="#000" font-size="11">streaming transcript + VAD</text>
+
+    <rect x="20" y="235" width="180" height="60" rx="8" fill="#13EF93" stroke="#0F9E60"/>
+    <text x="110" y="259" text-anchor="middle" font-weight="600" fill="#000">Deepgram Aura TTS</text>
+    <text x="110" y="277" text-anchor="middle" fill="#000" font-size="11">streaming μ-law out</text>
+
+    <rect x="20" y="325" width="180" height="76" rx="8" fill="#fff" stroke="#5a6475" stroke-width="1.5"/>
+    <text x="110" y="350" text-anchor="middle" font-weight="600" fill="#1a1f2e">Record to Supabase</text>
+    <text x="110" y="368" text-anchor="middle" fill="#5a6475" font-size="11">dual-track audio for</text>
+    <text x="110" y="384" text-anchor="middle" fill="#5a6475" font-size="11">evidence-chain</text>
+
+    <rect x="20" y="430" width="180" height="90" rx="8" fill="#fff" stroke="#5a6475" stroke-width="1.5"/>
+    <text x="110" y="455" text-anchor="middle" font-weight="600" fill="#1a1f2e">Latency instrumentation</text>
+    <text x="110" y="473" text-anchor="middle" fill="#5a6475" font-size="11">vad · stt · llm · tts · out</text>
+    <text x="110" y="491" text-anchor="middle" fill="#5a6475" font-size="11">target: ≤800ms p50</text>
+    <text x="110" y="509" text-anchor="middle" fill="#5a6475" font-size="11">end-to-end</text>
+  </g>
+
+  <!-- COLUMN 4: Groq brain -->
+  <g transform="translate(720, 90)">
+    <rect x="0" y="0" width="220" height="540" rx="12" fill="#fff5f0" stroke="#F55036" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <text x="110" y="24" text-anchor="middle" font-weight="700" fill="#B23A28">Persona brain · Groq</text>
+
+    <rect x="20" y="40" width="180" height="76" rx="8" fill="#F55036" stroke="#B23A28"/>
+    <text x="110" y="62" text-anchor="middle" font-weight="600" fill="#fff">Scam classifier</text>
+    <text x="110" y="80" text-anchor="middle" fill="#fff" font-size="11">Llama 3.3 70B · one-shot</text>
+    <text x="110" y="97" text-anchor="middle" fill="#fff" font-size="11">Gemini 2.0 Flash fallback</text>
+
+    <rect x="20" y="135" width="180" height="60" rx="8" fill="#fff" stroke="#5a6475" stroke-width="1.5"/>
+    <text x="110" y="158" text-anchor="middle" font-weight="600" fill="#1a1f2e">Persona router</text>
+    <text x="110" y="176" text-anchor="middle" fill="#5a6475" font-size="11">9 personas, 2 shipped v1</text>
+
+    <rect x="20" y="215" width="180" height="90" rx="8" fill="#F55036" stroke="#B23A28"/>
+    <text x="110" y="240" text-anchor="middle" font-weight="600" fill="#fff">Persona LLM</text>
+    <text x="110" y="258" text-anchor="middle" fill="#fff" font-size="11">Llama 3.3 70B · streaming</text>
+    <text x="110" y="276" text-anchor="middle" fill="#fff" font-size="11">first token ~100ms</text>
+    <text x="110" y="294" text-anchor="middle" fill="#fff" font-size="11">bank_impersonation / job_scam</text>
+
+    <rect x="20" y="325" width="180" height="195" rx="8" fill="#fff" stroke="#5a6475" stroke-width="1.5"/>
+    <text x="110" y="348" text-anchor="middle" font-weight="600" fill="#1a1f2e">Tool calls</text>
+    <text x="30" y="370" fill="#5a6475" font-size="11">• send_sms</text>
+    <text x="30" y="390" fill="#5a6475" font-size="11">• call_family</text>
+    <text x="30" y="410" fill="#5a6475" font-size="11">• request_transfer</text>
+    <text x="30" y="430" fill="#5a6475" font-size="11">• end_call</text>
+    <text x="30" y="450" fill="#5a6475" font-size="11">• log_scam_signal</text>
+    <text x="30" y="480" fill="#5a6475" font-size="11" font-style="italic">no real SSN, DOB,</text>
+    <text x="30" y="496" fill="#5a6475" font-size="11" font-style="italic">bank, card, OTP</text>
+  </g>
+
+  <!-- COLUMN 5: Supabase + Vercel -->
+  <g transform="translate(980, 90)">
+    <rect x="0" y="0" width="220" height="540" rx="12" fill="#f0fdf4" stroke="#3ECF8E" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <text x="110" y="24" text-anchor="middle" font-weight="700" fill="#2B9971">Persistence &amp; UI</text>
+
+    <rect x="20" y="40" width="180" height="140" rx="8" fill="#3ECF8E" stroke="#2B9971"/>
+    <text x="110" y="64" text-anchor="middle" font-weight="600" fill="#000">Supabase (Postgres)</text>
+    <text x="110" y="86" text-anchor="middle" fill="#000" font-size="11">calls (append-only, ADR 0004)</text>
+    <text x="110" y="104" text-anchor="middle" fill="#000" font-size="11">scam_signals</text>
+    <text x="110" y="122" text-anchor="middle" fill="#000" font-size="11">user_contacts (RLS)</text>
+    <text x="110" y="144" text-anchor="middle" fill="#000" font-size="11">+ recording storage</text>
+    <text x="110" y="162" text-anchor="middle" fill="#000" font-size="11">free hobby tier</text>
+
+    <rect x="20" y="205" width="180" height="140" rx="8" fill="#fff" stroke="#5a6475" stroke-width="1.5"/>
+    <text x="110" y="228" text-anchor="middle" font-weight="600" fill="#1a1f2e">Next.js on Vercel</text>
+    <text x="110" y="248" text-anchor="middle" fill="#5a6475" font-size="11">/call-me — judge page</text>
+    <text x="110" y="266" text-anchor="middle" fill="#5a6475" font-size="11">/(console)/live — transcript</text>
+    <text x="110" y="284" text-anchor="middle" fill="#5a6475" font-size="11">/api/twilio/voice</text>
+    <text x="110" y="302" text-anchor="middle" fill="#5a6475" font-size="11">/api/twilio/verify/*</text>
+    <text x="110" y="320" text-anchor="middle" fill="#5a6475" font-size="11">/api/twilio/outbound,sms,transfer</text>
+
+    <rect x="20" y="370" width="180" height="150" rx="8" fill="#eef7ff" stroke="#5a6475" stroke-width="1.5"/>
+    <text x="110" y="394" text-anchor="middle" font-weight="600" fill="#1a1f2e">Cost · all free tier</text>
+    <text x="110" y="416" text-anchor="middle" fill="#5a6475" font-size="11">Groq LLM: free</text>
+    <text x="110" y="433" text-anchor="middle" fill="#5a6475" font-size="11">Deepgram: 45k min/mo</text>
+    <text x="110" y="450" text-anchor="middle" fill="#5a6475" font-size="11">Supabase: free hobby</text>
+    <text x="110" y="467" text-anchor="middle" fill="#5a6475" font-size="11">Vercel: free hobby</text>
+    <text x="110" y="484" text-anchor="middle" fill="#5a6475" font-size="11">Fly.io: free (1 small VM)</text>
+    <text x="110" y="506" text-anchor="middle" font-weight="600" fill="#1a1f2e">Only paid: Twilio ~$3</text>
+  </g>
+
+  <!-- ARROWS: phones ↔ Twilio -->
+  <line x1="190" y1="130" x2="245" y2="170" stroke="#F22F46" stroke-width="2" marker-end="url(#arrRed)"/>
+  <line x1="190" y1="270" x2="245" y2="210" stroke="#F22F46" stroke-width="2" marker-end="url(#arrRed)"/>
+  <line x1="190" y1="530" x2="245" y2="500" stroke="#F22F46" stroke-width="2" marker-end="url(#arrRed)"/>
+  <line x1="245" y1="325" x2="190" y2="520" stroke="#F22F46" stroke-width="2" marker-end="url(#arrRed)"/>
+  <line x1="245" y1="240" x2="190" y2="285" stroke="#F22F46" stroke-width="2" marker-end="url(#arrRed)"/>
+
+  <!-- ARROWS: Twilio Media Streams ↔ Fly worker -->
+  <line x1="420" y1="230" x2="480" y2="150" stroke="#5a6475" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="480" y1="200" x2="420" y2="255" stroke="#5a6475" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- ARROWS: Fly worker ↔ Deepgram STT/TTS -->
+  <line x1="570" y1="135" x2="570" y2="155" stroke="#13EF93" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="570" y1="225" x2="570" y2="250" stroke="#13EF93" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- ARROWS: STT → Groq brain -->
+  <line x1="640" y1="175" x2="740" y2="80" stroke="#5a6475" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="640" y1="175" x2="740" y2="260" stroke="#5a6475" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- ARROWS: Classifier → Router → LLM (inside Groq column) -->
+  <line x1="830" y1="118" x2="830" y2="138" stroke="#F55036" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="830" y1="197" x2="830" y2="217" stroke="#F55036" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- ARROWS: Persona LLM → TTS (back to Fly) -->
+  <line x1="740" y1="260" x2="680" y2="265" stroke="#5a6475" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- ARROWS: Persona LLM → Tools → Vercel routes -->
+  <line x1="830" y1="305" x2="830" y2="325" stroke="#5a6475" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="940" y1="420" x2="1000" y2="275" stroke="#5a6475" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="940" y1="420" x2="420" y2="313" stroke="#5a6475" stroke-width="1.5" stroke-dasharray="4,4" marker-end="url(#arr)"/>
+  <line x1="940" y1="470" x2="420" y2="483" stroke="#5a6475" stroke-width="1.5" stroke-dasharray="4,4" marker-end="url(#arr)"/>
+
+  <!-- ARROWS: Fly → Supabase -->
+  <line x1="680" y1="365" x2="1000" y2="110" stroke="#3ECF8E" stroke-width="1.5" stroke-dasharray="4,4" marker-end="url(#arr)"/>
+
+  <!-- Footer -->
+  <text x="1220" y="710" text-anchor="end" fill="#5a6475" font-size="11">Sentry · Twilio Voice AI Hackathon 2026 · docs/assets/data-flow.svg</text>
+</svg>
